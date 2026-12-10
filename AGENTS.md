@@ -35,7 +35,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Site settings/nav: `src/lib/site.ts`. Page content (program keahlian, berita, galeri, profil, PPDB) lives in `src/lib/content.ts` as static placeholder data with exported types. To adopt a headless CMS, replace these data sources with build-time fetches; keep the component contracts.
 - Routes live in `src/app` (`/`, `/profil`, `/jurusan`, `/berita`, `/berita/[slug]`, `/galeri`, `/ppdb`, `/kontak`); shared UI in `src/components/`. Design tokens (brand palette) are in `src/app/globals.css` `@theme`.
 - All UI copy and data are Indonesian — keep edits in Indonesian, do not translate to English.
-- Gallery and news items are gradient/icon placeholders, not real photos: `GalleryItem`/`NewsPost` have only a `tone`, and `gallery-grid.tsx`/`news-card.tsx` render gradients. Only `public/images/{background,logosekolah,logoterang}.jpeg` are real images.
+- Gallery and news items can use real photos via the optional `image` field; `gallery-showcase.tsx`/`gallery-grid.tsx`/`news-card.tsx` and the news detail hero fall back to a tone gradient when `image` is empty. Brand assets live in `public/images/brand/`, activity photos in `public/images/galeri/`, and teacher photos in `public/images/guru/`. Staff photos are auto-matched by name slug via `src/lib/staff.ts` (server-only; keep out of client imports).
 - Indonesian guide to editing photos/content: `docs/STRUKTUR-FOLDER.md`.
 
 ## Tailwind v4

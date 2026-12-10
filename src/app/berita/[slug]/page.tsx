@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/container";
@@ -61,20 +62,35 @@ export default async function BeritaDetailPage({
         <Container className="grid gap-10 lg:grid-cols-[1.6fr_1fr] lg:items-start">
           <article>
             <div
-              className={`relative aspect-[16/9] overflow-hidden rounded-3xl bg-gradient-to-br ${toneGradient[post.tone]} shadow-sm`}
+              className={`relative aspect-[16/9] overflow-hidden rounded-3xl shadow-sm ${
+                post.image ? "bg-slate-900" : `bg-gradient-to-br ${toneGradient[post.tone]}`
+              }`}
             >
-              <div
-                className="absolute inset-0 opacity-25"
-                style={{
-                  backgroundImage:
-                    "radial-gradient(circle at 20% 15%, white 0, transparent 45%), radial-gradient(circle at 80% 90%, black 0, transparent 50%)",
-                }}
-              />
-              <Icon
-                name="book"
-                className="absolute -bottom-6 right-4 h-40 w-40 text-white/15"
-                strokeWidth={1.1}
-              />
+              {post.image ? (
+                <Image
+                  src={post.image}
+                  alt={post.title}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 60vw"
+                  className="object-cover"
+                />
+              ) : (
+                <>
+                  <div
+                    className="absolute inset-0 opacity-25"
+                    style={{
+                      backgroundImage:
+                        "radial-gradient(circle at 20% 15%, white 0, transparent 45%), radial-gradient(circle at 80% 90%, black 0, transparent 50%)",
+                    }}
+                  />
+                  <Icon
+                    name="book"
+                    className="absolute -bottom-6 right-4 h-40 w-40 text-white/15"
+                    strokeWidth={1.1}
+                  />
+                </>
+              )}
             </div>
 
             <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-500">

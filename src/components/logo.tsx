@@ -13,8 +13,8 @@ export function Logo({
   const subtitle = variant === "light" ? "text-brand-100/75" : "text-slate-500";
   const logoSrc =
     variant === "light"
-      ? "/images/logosekolah.jpeg"
-      : "/images/logoterang.jpeg" ;
+      ? "/images/brand/logosekolah.jpeg"
+      : "/images/brand/logoterang.jpeg";
 
   return (
     <Link

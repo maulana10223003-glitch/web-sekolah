@@ -8,7 +8,8 @@ import { NewsCard } from "@/components/news-card";
 import { ProgramCard } from "@/components/program-card";
 import { SectionHeading } from "@/components/section-heading";
 import { StaffCarousel } from "@/components/staff-carousel";
-import { extracurriculars, gallery, news, profile, programs, staff, stats } from "@/lib/content";
+import { extracurriculars, gallery, news, profile, programs, stats } from "@/lib/content";
+import { getStaffWithImages } from "@/lib/staff";
 import { site } from "@/lib/site";
 import { toneGradient } from "@/lib/tones";
 
@@ -17,7 +18,7 @@ export default function HomePage() {
     <>
       <section className="relative flex min-h-[calc(100svh-4rem)] items-center overflow-hidden text-white">
         <Image
-          src="/images/background.jpeg"
+          src="/images/brand/background.jpeg"
           alt="Suasana SMK Al Amin Samarang"
           fill
           priority
@@ -198,7 +199,7 @@ export default function HomePage() {
             title="Orang-orang di balik SMK Al Amin"
             description="Tenaga pendidik dan kependidikan yang mendampingi siswa tumbuh kompeten dan berkarakter."
           />
-          <StaffCarousel members={staff} />
+          <StaffCarousel members={getStaffWithImages()} />
         </Container>
       </section>
 

@@ -9,7 +9,7 @@ export type Stat = {
 };
 
 export const stats: Stat[] = [
-  { value: "65+", label: "Siswa Aktif", icon: "users" },
+  { value: "110", label: "Siswa Aktif", icon: "users" },
   { value: "12", label: "Guru & Tenaga Pendidik", icon: "graduation" },
   { value: "3", label: "Program Keahlian", icon: "book" },
   { value: "B", label: "Akreditasi BAN-S/M", icon: "award" },
@@ -103,15 +103,15 @@ export type StaffMember = {
 
 export const staff: StaffMember[] = [
   { name: "Agus Yuniantoro", role: "Kepala Sekolah" },
-  { name: "Tim Perpustakaan", role: "Kepala Perpustakaan" },
-  { name: "Tim Laboratorium", role: "Kepala Laboratorium" },
-  { name: "Tim Wakasek", role: "Wakil Kepala Sekolah" },
-  { name: "Tim Kesiswaan", role: "Wakil Kepala Sekolah Bidang Kesiswaan" },
-  { name: "Tim Program Keahlian", role: "Kepala Program Keahlian" },
-  { name: "Tim OSIS", role: "Pembina OSIS" },
-  { name: "Tim Ekstrakurikuler", role: "Pembina Ekstrakurikuler" },
-  { name: "Tim Kurikulum", role: "Wakil Kepala Sekolah Bidang Kurikulum" },
-  { name: "Tim Bendahara", role: "Bendahara BOS/BOP" },
+  { name: "Kani Sumartini", role: "Kepala Perpustakaan" },
+  { name: "Disty Ariyanti Rukmana", role: "Kepala Laboratorium" },
+  { name: "Muhamad Riyad Firdaus", role: "Wakil Kepala Sekolah" },
+  { name: "Reka Mirandani", role: "Wakil Kepala Sekolah Bidang Kesiswaan" },
+  { name: "Sudianah Citra Aditiani", role: "Kepala Program Keahlian" },
+  { name: "Reka Mirandani", role: "Pembina OSIS" },
+  { name: "Nur Azizzah", role: "Pembina Ekstrakurikuler" },
+  { name: "Ai Juhanah", role: "Wakil Kepala Sekolah Bidang Kurikulum" },
+  { name: "Aceng Muhamad Ansori", role: "Bendahara BOS/BOP" },
 ];
 
 export type NewsPost = {
@@ -122,10 +122,28 @@ export type NewsPost = {
   category: string;
   author: string;
   tone: Tone;
+  image?: string;
   content: string[];
 };
 
 export const news: NewsPost[] = [
+  {
+    slug: "prakerin-siswa-kelas-xi",
+    title: "Siswa Kelas XI Jalani Praktik Kerja Industri",
+    excerpt:
+      "Peserta didik kelas XI mulai menjalani Praktik Kerja Industri di mitra dunia usaha dan dunia industri untuk mengasah kompetensi di dunia kerja nyata.",
+    date: "2026-11-25",
+    category: "Kegiatan",
+    author: "Humas Sekolah",
+    tone: "amber",
+    image: "/images/galeri/fotoprakerin.jpeg",
+    content: [
+      "SMK Al Amin Samarang melepas siswa kelas XI untuk menjalani Praktik Kerja Industri (Prakerin) di sejumlah mitra dunia usaha dan dunia industri. Kegiatan ini menjadi bagian penting dari pembelajaran kejuruan yang menghubungkan kompetensi di sekolah dengan kebutuhan nyata di lapangan.",
+      "Selama masa prakerin, siswa ditempatkan sesuai dengan program keahlian masing-masing, seperti perikanan, teknik komputer dan jaringan, serta akuntansi dan keuangan lembaga. Mereka dibimbing oleh instruktur industri sekaligus tetap dipantau oleh guru pembimbing sekolah.",
+      "Melalui prakerin, siswa diharapkan mampu menerapkan pengetahuan dan keterampilan yang telah dipelajari, membangun kedisiplinan, serta memahami budaya kerja profesional. Pengalaman ini juga menjadi bekal berharga untuk menyiapkan diri memasuki dunia kerja setelah lulus.",
+      "Sekolah mengucapkan terima kasih kepada seluruh mitra industri yang telah memberikan kesempatan kepada siswa untuk belajar. Kerja sama yang baik ini akan terus dijaga dan dikembangkan agar lulusan SMK Al Amin semakin kompeten dan siap bersaing.",
+    ],
+  },
   {
     slug: "juara-lks-tingkat-kabupaten",
     title: "Siswa SMK Al Amin Raih Juara LKS Tingkat Kabupaten",
@@ -167,6 +185,7 @@ export const news: NewsPost[] = [
     category: "Kegiatan",
     author: "Tim Perikanan",
     tone: "ocean",
+    image: "/images/galeri/kegiatan-perikanan-1.jpeg",
     content: [
       "Siswa program keahlian Agribisnis Perikanan Air Tawar melaksanakan kunjungan industri ke balai perikanan budidaya air tawar. Kegiatan ini menjadi bagian dari pembelajaran berbasis proyek untuk mendekatkan siswa dengan dunia kerja nyata.",
       "Dalam kunjungan tersebut, siswa mendapatkan penjelasan mengenai proses pembenihan, pendederan, serta pengelolaan kualitas air. Praktisi juga mendemonstrasikan cara memilih induk ikan yang sehat dan menangani hama penyakit.",
@@ -241,14 +260,34 @@ export type GalleryItem = {
 };
 
 export const gallery: GalleryItem[] = [
-  { id: "upacara-bendera", title: "Upacara Bendera Hari Senin", category: "Kegiatan Sekolah", tone: "emerald" },
-  { id: "lab-komputer", title: "Praktik di Laboratorium Komputer", category: "Pembelajaran", tone: "ocean" },
-  { id: "budidaya-ikan", title: "Praktik Budidaya Ikan Air Tawar", category: "Perikanan", tone: "ocean" },
-  { id: "lab-akuntansi", title: "Praktik Administrasi Perkantoran", category: "Akuntansi", tone: "forest" },
-  { id: "kunjungan-industri", title: "Kunjungan Industri Siswa", category: "Kegiatan Sekolah", tone: "forest" },
-  { id: "pentas-seni", title: "Pentas Seni Akhir Tahun", category: "Kesiswaan", tone: "sunset" },
-  { id: "gotong-royong", title: "Gotong Royong Bersih Lingkungan", category: "Kegiatan Sekolah", tone: "forest" },
-  { id: "pelepasan-siswa", title: "Pelepasan Siswa Kelas XII", category: "Kesiswaan", tone: "slate" },
+  {
+    id: "pembenihan-ikan",
+    title: "Pembenihan dan Pendederan Ikan",
+    category: "Perikanan",
+    tone: "ocean",
+    image: "/images/galeri/kegiatan-perikanan-2.jpeg",
+  },
+  {
+    id: "lab-akuntansi",
+    title: "Praktik Akuntansi dan Administrasi Perkantoran",
+    category: "Akuntansi",
+    tone: "forest",
+    image: "/images/galeri/kegiatan-akuntansi.jpeg",
+  },
+  {
+    id: "pelaksanaan-ujian",
+    title: "Pelaksanaan Ujian Semester",
+    category: "Pembelajaran",
+    tone: "slate",
+    image: "/images/galeri/pelaksanaan-ujian.jpeg",
+  },
+  {
+    id: "guru-bersama",
+    title: "Kebersamaan Guru & Tenaga Pendidik",
+    category: "Guru & Karyawan",
+    tone: "forest",
+    image: "/images/guru/fotogururame.jpeg",
+  },
 ];
 
 export type ValueItem = {
@@ -288,9 +327,8 @@ export const profile = {
   summary:
     "SMK Al Amin merupakan lembaga pendidikan yang berkomitmen menghadirkan proses pembelajaran berkualitas, lingkungan yang aman dan nyaman, serta pembinaan karakter peserta didik secara berkelanjutan. Melalui dukungan tenaga pendidik yang profesional, fasilitas pembelajaran yang memadai, dan budaya sekolah yang positif, kami mendorong peserta didik tumbuh menjadi pribadi yang unggul, religius, kreatif, dan siap menghadapi masa depan.",
   history: [
-    "SMK Al Amin Samarang berdiri sejak tahun 2009 di bawah naungan Yayasan Al Aminul Abror. Sekolah hadir sebagai jawaban atas kebutuhan masyarakat sekitar akan pendidikan menengah kejuruan yang terjangkau dan relevan dengan potensi daerah.",
-    "Sejak awal berdiri, sekolah berfokus pada pengembangan kompetensi praktis yang dapat langsung diterapkan di dunia kerja. Program keahlian perikanan dipilih karena potensi budidaya air tawar yang cukup besar di wilayah Kabupaten Garut dan sekitarnya.",
-    "Seiring berjalannya waktu, sekolah terus berbenah dalam hal sarana pembelajaran, kualitas tenaga pendidik, serta kerja sama dengan dunia usaha dan dunia industri. Berbagai prestasi dan kegiatan siswa menjadi bukti komitmen sekolah dalam mencetak lulusan yang kompeten dan berkarakter.",
+    "SMK Al Amin Samarang berdiri sejak tahun 2009 di bawah naungan Yayasan Al Aminul Abror. Sekolah hadir untuk menjawab kebutuhan masyarakat sekitar akan pendidikan menengah kejuruan yang terjangkau dan relevan dengan potensi daerah.",
+    "Sejak awal berdiri, sekolah berfokus pada pengembangan kompetensi praktis yang dapat langsung diterapkan di dunia kerja. Program keahlian perikanan dipilih karena potensi budidaya ikan air tawar yang besar di Kabupaten Garut dan sekitarnya. Seiring waktu, sekolah terus meningkatkan sarana pembelajaran, kualitas tenaga pendidik, dan kerja sama dengan dunia usaha dan dunia industri.",
   ],
   vision:
     "Menjadi sekolah menengah kejuruan yang unggul dalam kompetensi, berkarakter, dan mampu menghasilkan lulusan yang siap kerja serta berdaya saing di era digital.",
@@ -303,11 +341,15 @@ export const profile = {
   ],
   structure: [
     { role: "Kepala Sekolah", name: "Agus Yuniantoro" },
-    { role: "Wakil Kepala Bidang Kurikulum", name: "Tim Kurikulum" },
-    { role: "Wakil Kepala Bidang Kesiswaan", name: "Tim Kesiswaan" },
-    { role: "Wakil Kepala Bidang Sarana Prasarana", name: "Tim Sarana Prasarana" },
-    { role: "Wakil Kepala Bidang Hubungan Industri", name: "Tim Hubungan Industri" },
-    { role: "Kepala Tata Usaha", name: "Tim Tata Usaha" },
+    { role: "Kepala Perpustakaan", name: "Kani Sumartini" },
+    { role: "Kepala Laboratorium", name: "Disty Ariyanti Rukmana" },
+    { role: "Wakil Kepala Sekolah", name: "Muhamad Riyad Firdaus" },
+    { role: "Wakil Kepala Sekolah Bidang Kesiswaan", name: "Reka Mirandani" },
+    { role: "Kepala Program Keahlian", name: "Sudianah Citra Aditiani" },
+    { role: "Pembina OSIS", name: "Reka Mirandani" },
+    { role: "Pembina Ekstrakurikuler", name: "Nur Azizzah" },
+    { role: "Wakil Kepala Sekolah Bidang Kurikulum", name: "Ai Juhanah" },
+    { role: "Bendahara BOS/BOP", name: "Aceng Muhamad Ansori" },
   ],
 };
 

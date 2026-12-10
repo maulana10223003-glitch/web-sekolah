@@ -42,7 +42,7 @@ function StaffCard({
             alt={member.name}
             fill
             sizes="(max-width: 1024px) 100vw, 360px"
-            className="object-cover transition duration-700 ease-out group-hover:scale-[1.03]"
+            className="object-cover object-top transition duration-700 ease-out group-hover:scale-[1.03]"
           />
         ) : (
           <div

@@ -26,7 +26,7 @@ export default function GaleriPage() {
           <SectionHeading
             eyebrow="Momen Sekolah"
             title="Kegiatan dalam gambar"
-            description="Konten galeri masih menggunakan placeholder. Nantinya foto asli dapat dikelola melalui headless CMS."
+            description="Dokumentasi kegiatan pembelajaran, praktik kejuruan, dan aktivitas kesiswaan di SMK Al Amin Samarang."
           />
           <div className="mt-10">
             <GalleryGrid />

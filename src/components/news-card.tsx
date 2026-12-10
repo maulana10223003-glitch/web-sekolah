@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { NewsPost } from "@/lib/content";
 import { formatDate } from "@/lib/format";
@@ -15,30 +16,42 @@ export function NewsCard({
     <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-900/5">
       <Link href={`/berita/${post.slug}`} className="flex h-full flex-col">
         <div
-          className={`relative overflow-hidden bg-gradient-to-br ${toneGradient[post.tone]} ${
+          className={`relative overflow-hidden ${
             featured ? "aspect-[16/9]" : "aspect-[16/10]"
-          }`}
+          } ${post.image ? "bg-slate-900" : `bg-gradient-to-br ${toneGradient[post.tone]}`}`}
         >
-          <div
-            className="absolute inset-0 opacity-25"
-            style={{
-              backgroundImage:
-                "radial-gradient(circle at 20% 15%, white 0, transparent 45%), radial-gradient(circle at 80% 90%, black 0, transparent 50%)",
-            }}
-          />
-          <div
-            className="absolute inset-0 opacity-10"
-            style={{
-              backgroundImage:
-                "linear-gradient(to right, white 1px, transparent 1px), linear-gradient(to bottom, white 1px, transparent 1px)",
-              backgroundSize: "32px 32px",
-            }}
-          />
-          <Icon
-            name="book"
-            className="absolute -bottom-4 -right-3 h-28 w-28 text-white/15"
-            strokeWidth={1.2}
-          />
+          {post.image ? (
+            <Image
+              src={post.image}
+              alt={post.title}
+              fill
+              sizes={featured ? "(max-width: 768px) 100vw, 66vw" : "(max-width: 768px) 100vw, 33vw"}
+              className="object-cover transition duration-500 group-hover:scale-105"
+            />
+          ) : (
+            <>
+              <div
+                className="absolute inset-0 opacity-25"
+                style={{
+                  backgroundImage:
+                    "radial-gradient(circle at 20% 15%, white 0, transparent 45%), radial-gradient(circle at 80% 90%, black 0, transparent 50%)",
+                }}
+              />
+              <div
+                className="absolute inset-0 opacity-10"
+                style={{
+                  backgroundImage:
+                    "linear-gradient(to right, white 1px, transparent 1px), linear-gradient(to bottom, white 1px, transparent 1px)",
+                  backgroundSize: "32px 32px",
+                }}
+              />
+              <Icon
+                name="book"
+                className="absolute -bottom-4 -right-3 h-28 w-28 text-white/15"
+                strokeWidth={1.2}
+              />
+            </>
+          )}
           <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-slate-800 shadow-sm">
             {post.category}
           </span>
