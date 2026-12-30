@@ -1,6 +1,44 @@
+import { cms } from "./cms.ts";
+
+export type SiteSettings = {
+  name: string;
+  legalName: string;
+  shortName: string;
+  tagline: string;
+  description: string;
+  url: string;
+  npsn: string;
+  accreditation: string;
+  foundedYear: number;
+  address: {
+    street: string;
+    village: string;
+    district: string;
+    regency: string;
+    province: string;
+    postalCode: string;
+  };
+  contact: {
+    phone: string;
+    phoneDisplay: string;
+    whatsapp: string;
+    email: string;
+    hours: string;
+  };
+  social: {
+    facebook: string;
+    instagram: string;
+    youtube: string;
+  };
+  mapCoordinates: string;
+  mapEmbedUrl: string;
+  mapsUrl: string;
+  profileVideoEmbedUrl: string;
+};
+
 const mapCoordinates = "-7.216443,107.857592";
 
-export const site = {
+const baseSite: SiteSettings = {
   name: "SMK Al Amin",
   legalName: "SMKS Al Amin Samarang",
   shortName: "SMK Al Amin",
@@ -31,10 +69,33 @@ export const site = {
     instagram: "https://instagram.com",
     youtube: "https://youtube.com",
   },
+  mapCoordinates,
   mapEmbedUrl: `https://www.google.com/maps?q=${mapCoordinates}&z=15&output=embed`,
   mapsUrl: `https://www.google.com/maps?q=${mapCoordinates}&z=15`,
   profileVideoEmbedUrl: "https://www.youtube.com/embed/IKq5sFMxCO8",
-} as const;
+};
+
+function mergeSite(
+  base: SiteSettings,
+  override: Partial<SiteSettings> | null,
+): SiteSettings {
+  if (!override) return base;
+
+  const coordinates = override.mapCoordinates || base.mapCoordinates;
+
+  return {
+    ...base,
+    ...override,
+    address: { ...base.address, ...override.address },
+    contact: { ...base.contact, ...override.contact },
+    social: { ...base.social, ...override.social },
+    mapCoordinates: coordinates,
+    mapEmbedUrl: `https://www.google.com/maps?q=${coordinates}&z=15&output=embed`,
+    mapsUrl: `https://www.google.com/maps?q=${coordinates}&z=15`,
+  };
+}
+
+export const site: SiteSettings = mergeSite(baseSite, cms.site);
 
 export const fullAddress = [
   site.address.street,

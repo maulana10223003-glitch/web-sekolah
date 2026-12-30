@@ -1,4 +1,5 @@
 import type { IconName } from "@/components/icons";
+import { cms } from "./cms.ts";
 
 export type Tone = "emerald" | "ocean" | "amber" | "sunset" | "slate" | "forest";
 
@@ -101,7 +102,7 @@ export type StaffMember = {
   image?: string;
 };
 
-export const staff: StaffMember[] = [
+const defaultStaff: StaffMember[] = [
   { name: "Agus Yuniantoro", role: "Kepala Sekolah" },
   { name: "Kani Sumartini", role: "Kepala Perpustakaan" },
   { name: "Disty Ariyanti Rukmana", role: "Kepala Laboratorium" },
@@ -113,6 +114,8 @@ export const staff: StaffMember[] = [
   { name: "Ai Juhanah", role: "Wakil Kepala Sekolah Bidang Kurikulum" },
   { name: "Aceng Muhamad Ansori", role: "Bendahara BOS/BOP" },
 ];
+
+export const staff: StaffMember[] = cms.staff?.length ? cms.staff : defaultStaff;
 
 export type NewsPost = {
   slug: string;
@@ -126,7 +129,7 @@ export type NewsPost = {
   content: string[];
 };
 
-export const news: NewsPost[] = [
+const defaultNews: NewsPost[] = [
   {
     slug: "prakerin-siswa-kelas-xi",
     title: "Siswa Kelas XI Jalani Praktik Kerja Industri",
@@ -243,6 +246,8 @@ export const news: NewsPost[] = [
   },
 ];
 
+export const news: NewsPost[] = cms.news?.length ? cms.news : defaultNews;
+
 export function getPost(slug: string): NewsPost | undefined {
   return news.find((post) => post.slug === slug);
 }
@@ -259,7 +264,7 @@ export type GalleryItem = {
   image?: string;
 };
 
-export const gallery: GalleryItem[] = [
+const defaultGallery: GalleryItem[] = [
   {
     id: "pembenihan-ikan",
     title: "Pembenihan dan Pendederan Ikan",
@@ -289,6 +294,8 @@ export const gallery: GalleryItem[] = [
     image: "/images/guru/fotogururame.jpeg",
   },
 ];
+
+export const gallery: GalleryItem[] = cms.gallery?.length ? cms.gallery : defaultGallery;
 
 export type ValueItem = {
   title: string;
