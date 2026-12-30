@@ -4,9 +4,14 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/sync-sanity.mjs",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "sync:sanity": "node scripts/sync-sanity.mjs",
+    "seed:sanity": "node scripts/seed-sanity.mjs",
+    "studio": "npm --prefix studio run dev",
+    "studio:deploy": "npm --prefix studio run deploy -- --url smk-al-amin --yes"
   },
   "dependencies": {
     "next": "16.4.6",
@@ -14,6 +19,7 @@
     "react-dom": "19.3.0"
   },
   "devDependencies": {
+    "@sanity/client": "^8.18.0",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
